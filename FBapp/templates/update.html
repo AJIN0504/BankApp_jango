@@ -1,0 +1,314 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div> 
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            <h1>UPATE YOUR DETAILS HERE</h1>
+        
+            <label for="fname">Full Name</label>
+            <input type="text" id="fname" placeholder="Enter your full name" name="fullname" value="{{ data.fullname }}"> <br>
+
+            <label for="dob">DOB</label>
+            <input type="date" id="dob" name="date_of_birth" value="{{ data.date_of_birth|date:'Y-m-d' }}"> <br>
+
+
+            <label for="pno">Ph number</label>
+            <input type="number" id="pno" name="phone_number" value="{{ data.phone_number }}"> <br>
+
+            <label for="email">email</label>
+            <input type="email" id="email" name="email" value="{{ data.email }}"> <br>
+            
+            <label for="pass">Password</label>
+            <input type="text" id="pass" name="password" value="{{ data.password }}" > <br>
+
+            <label for="cpass">Confirm password</label>
+            <input type="text" id="cpass" name="confirm password" > <br>
+
+            <label for="idp">Initial Deposit (₹)</label>
+            <input type="password" id="idp" name="initial_deposit" placeholder="Enter initial deposit" required  value="{{ data.initial_deposit }}"> <br>
+            
+            <label for="income">Monthly Income (₹)</label>
+            <input type="password" id="income" name="monthly_income" placeholder="Enter monthly income" required  value="{{ data.monthly_income }}"> <br>
+
+            <label for="gender">Gender</label>
+            <input type="radio" name="gender" value="Male" {% if data.gender == 'Male' %} checked {% endif %}> Male
+            <input type="radio" name="gender" value="Female" {% if data.gender == 'Female' %} checked {% endif %}> Female <br>
+
+        
+            <label for="address">Address</label>
+            <input type="text" id="address" name="address"  placeholder="Enter your address" value="{{ data.address }}"> <br>
+
+    
+
+            <button type="submit"> REGISTER </button>  
+        </form>
+     </div>  
+
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Details - ScopeBank</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0a3d62;
+            --primary-blue: #1A5C9E;
+            --hover-blue: #134577;
+            --accent-yellow: #F4C430;
+            --text-dark: #333333;
+            --text-light: #6b7280;
+            --border-color: #d1d5db;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #eaf2fb 0%, #cfe0f3 100%) fixed;
+        }
+
+        .wrapper {
+            display: flex;
+            width: 100%;
+            max-width: 980px;
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(10, 61, 98, 0.25);
+        }
+
+        /* ---------- Left profile panel ---------- */
+        .side {
+            flex: 0 0 300px;
+            background: linear-gradient(160deg, #0a3d62 0%, #134f8a 55%, #1a73c1 100%);
+            color: #fff;
+            padding: 40px 28px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .side::before {
+            content: "";
+            position: absolute;
+            width: 260px; height: 260px;
+            border-radius: 50%;
+            background: rgba(244, 196, 48, 0.12);
+            bottom: -90px; right: -90px;
+        }
+        .side::after {
+            content: "";
+            position: absolute;
+            width: 180px; height: 180px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.07);
+            top: -60px; left: -60px;
+        }
+        .side > * { position: relative; z-index: 1; }
+
+        .logo-wrapper { display: flex; align-items: center; margin-bottom: 40px; }
+        .logo-box { background: var(--accent-yellow); color: var(--navy); font-weight: 700; font-size: 18px; padding: 6px 10px; border-radius: 8px; margin-right: 10px; }
+        .logo-text { font-size: 22px; font-weight: 700; letter-spacing: -0.5px; }
+
+        .avatar {
+            width: 96px; height: 96px;
+            border-radius: 50%;
+            background: var(--accent-yellow);
+            color: var(--navy);
+            font-size: 40px; font-weight: 700;
+            display: flex; align-items: center; justify-content: center;
+            border: 4px solid rgba(255, 255, 255, 0.35);
+            margin-bottom: 18px;
+            text-transform: uppercase;
+        }
+        .side h2 { font-size: 20px; font-weight: 600; margin-bottom: 4px; }
+        .side .email { font-size: 13px; opacity: 0.8; word-break: break-all; margin-bottom: 28px; }
+
+        .tips {
+            margin-top: auto;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 14px 16px;
+            font-size: 13px;
+            line-height: 1.5;
+            text-align: left;
+        }
+        .tips strong { display: block; margin-bottom: 4px; color: var(--accent-yellow); }
+
+        /* ---------- Right form panel ---------- */
+        .main { flex: 1; padding: 40px 44px; }
+
+        .main h1 { font-size: 24px; color: var(--navy); font-weight: 700; margin-bottom: 4px; }
+        .main .subtitle { font-size: 14px; color: var(--text-light); margin-bottom: 26px; }
+
+        .section-title {
+            display: flex; align-items: center; gap: 10px;
+            font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+            color: var(--primary-blue);
+            margin: 26px 0 14px;
+        }
+        .section-title::after { content: ""; flex: 1; height: 1px; background: #e2e8f0; }
+        .section-title:first-of-type { margin-top: 0; }
+
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .full { grid-column: 1 / -1; }
+
+        label { display: block; font-size: 13px; font-weight: 500; color: var(--text-dark); margin-bottom: 6px; }
+
+        input[type="text"], input[type="date"], input[type="number"],
+        input[type="email"], input[type="password"] {
+            width: 100%; padding: 11px 14px;
+            border: 1px solid var(--border-color); border-radius: 10px;
+            font-size: 14px; color: var(--text-dark); background: #f8fafc;
+            transition: all 0.25s ease;
+        }
+        input:focus {
+            outline: none; border-color: var(--primary-blue); background: #fff;
+            box-shadow: 0 0 0 3px rgba(26, 92, 158, 0.15);
+        }
+
+        .gender { display: flex; gap: 12px; }
+        .gender label {
+            flex: 1; display: flex; align-items: center; gap: 8px; margin: 0;
+            padding: 11px 14px; border: 1px solid var(--border-color); border-radius: 10px;
+            background: #f8fafc; cursor: pointer; font-size: 14px; font-weight: 400;
+        }
+        .gender label:hover { border-color: var(--primary-blue); }
+        .gender input[type="radio"] { accent-color: var(--primary-blue); width: auto; }
+
+        .actions { display: flex; gap: 12px; margin-top: 30px; }
+        button {
+            flex: 1; padding: 14px; border: none; border-radius: 10px;
+            background: var(--primary-blue); color: #fff;
+            font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.25s ease;
+        }
+        button:hover { background: var(--hover-blue); transform: translateY(-1px); box-shadow: 0 8px 18px rgba(19, 69, 119, 0.3); }
+
+        @media (max-width: 820px) {
+            .wrapper { flex-direction: column; }
+            .side { flex: none; padding: 28px 20px; }
+            .logo-wrapper { margin-bottom: 22px; }
+            .tips { display: none; }
+            .side .email { margin-bottom: 0; }
+            .main { padding: 28px 22px; }
+        }
+        @media (max-width: 520px) {
+            .grid { grid-template-columns: 1fr; }
+            .gender { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wrapper">
+
+        <!-- LEFT: profile panel -->
+        <aside class="side">
+            <div class="logo-wrapper">
+                <div class="logo-box">SB</div>
+                <div class="logo-text">ScopeBank</div>
+            </div>
+
+            <div class="avatar">{{ data.fullname|slice:":1" }}</div>
+            <h2>{{ data.fullname }}</h2>
+            <p class="email">{{ data.email }}</p>
+
+            <div class="tips">
+                <strong>Keep your profile current</strong>
+                Up-to-date contact details help us reach you quickly and keep your account secure.
+            </div>
+        </aside>
+
+        <!-- RIGHT: form -->
+        <main class="main">
+            <h1>Update Your Details</h1>
+            <p class="subtitle">Edit your information below and save your changes.</p>
+
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <div class="section-title">Personal</div>
+                <div class="grid">
+                    <div class="full">
+                        <label for="fname">Full Name</label>
+                        <input type="text" id="fname" name="fullname" placeholder="Enter your full name" value="{{ data.fullname }}">
+                    </div>
+                    <div>
+                        <label for="dob">Date of Birth</label>
+                        <input type="date" id="dob" name="date_of_birth" value="{{ data.date_of_birth|date:'Y-m-d' }}">
+                    </div>
+                    <div>
+                        <label>Gender</label>
+                        <div class="gender">
+                            <label><input type="radio" name="gender" value="Male" {% if data.gender == 'Male' %} checked {% endif %}> Male</label>
+                            <label><input type="radio" name="gender" value="Female" {% if data.gender == 'Female' %} checked {% endif %}> Female</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-title">Contact</div>
+                <div class="grid">
+                    <div>
+                        <label for="pno">Phone Number</label>
+                        <input type="number" id="pno" name="phone_number" placeholder="Enter phone number" value="{{ data.phone_number }}">
+                    </div>
+                    <div>
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email" value="{{ data.email }}">
+                    </div>
+                    <div class="full">
+                        <label for="address">Address</label>
+                        <input type="text" id="address" name="address" placeholder="Enter your address" value="{{ data.address }}">
+                    </div>
+                </div>
+
+                <div class="section-title">Financial</div>
+                <div class="grid">
+                    <div>
+                        <label for="idp">Initial Deposit (₹)</label>
+                        <input type="number" id="idp" name="initial_deposit" placeholder="Enter initial deposit" min="0" required value="{{ data.initial_deposit }}">
+                    </div>
+                    <div>
+                        <label for="income">Monthly Income (₹)</label>
+                        <input type="number" id="income" name="monthly_income" placeholder="Enter monthly income" min="0" required value="{{ data.monthly_income }}">
+                    </div>
+                </div>
+
+                <div class="section-title">Security</div>
+                <div class="grid">
+                    <div>
+                        <label for="pass">Password</label>
+                        <input type="password" id="pass" name="password" value="{{ data.password }}">
+                    </div>
+                    <div>
+                        <label for="cpass">Confirm Password</label>
+                        <input type="password" id="cpass" name="confirm_password" placeholder="Confirm password">
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button type="submit">Save Changes</button>
+                </div>
+            </form>
+        </main>
+
+    </div>
+
+</body>
+</html>

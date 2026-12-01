@@ -1,0 +1,302 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScopeBank Registration</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #dbeafe, #eff6ff);
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background-color: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        h1 {
+            text-align: center;
+            color: #123b75;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 7px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 5px #bfdbfe;
+        }
+
+        input[type="radio"] {
+            width: auto;
+            margin-right: 5px;
+        }
+
+        .gender {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .gender label {
+            font-weight: normal;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 25px;
+            background-color: #123b75;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #2563eb;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            .container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>REGISTER TO SCOPEBANK</h1>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <label for="fname">Full Name</label>
+            <input type="text" id="fname" name="fullname"
+                   placeholder="Enter your full name" required>
+
+            <label for="dob">Date of Birth</label>
+            <input type="date" id="dob" name="date_of_birth" required>
+
+            <label for="pno">Phone Number</label>
+            <input type="tel" id="pno" name="phone_number"
+                   placeholder="Enter phone number" required>
+
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email"
+                   placeholder="Enter your email" required>
+
+            <label for="pass">Password</label>
+            <input type="password" id="pass" name="password"
+                   placeholder="Create password" required>
+
+            <label for="cpass">Confirm Password</label>
+            <input type="password" id="cpass" name="confirm_password"
+                   placeholder="Confirm password" required>
+
+            <label for="idp">Initial Deposit (₹)</label>
+            <input type="number" id="idp" name="initial_deposit"
+                   placeholder="Enter initial deposit" min="0" required>
+
+            <label>Gender</label>
+
+            <label for="gender">Gender</label>
+            <input type="radio" name="gender" value="Male" > Male
+            <input type="radio" name="gender" value="Female"> Female <br>
+
+            <label for="income">Monthly Income (₹)</label>
+            <input type="number" id="income" name="monthly_income"
+                   placeholder="Enter monthly income" min="0">
+
+            <label for="address">Address</label>
+            <input type="text" id="address" name="address"
+                   placeholder="Enter your address">
+
+            <button type="submit">REGISTER</button>
+
+        </form>
+
+    </div>
+
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScopeBank Registration</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0a3d62;
+            --primary-blue: #1A5C9E;
+            --hover-blue: #134577;
+            --accent-yellow: #F4C430;
+            --text-dark: #333333;
+            --border-color: #d1d5db;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+
+        body {
+            min-height: 100vh;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #0a3d62 0%, #134f8a 45%, #1a73c1 100%) fixed;
+            position: relative;
+            overflow-x: hidden;
+        }
+        body::before, body::after {
+            content: "";
+            position: fixed;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            z-index: 0;
+        }
+        body::before { width: 420px; height: 420px; top: -140px; right: -100px; }
+        body::after  { width: 320px; height: 320px; bottom: -120px; left: -80px; background: rgba(244, 196, 48, 0.10); }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 620px;
+            margin: auto;
+            background: #fff;
+            padding: 38px;
+            border-radius: 16px;
+            border-top: 5px solid var(--accent-yellow);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.30);
+        }
+
+        .logo-wrapper { display: flex; align-items: center; justify-content: center; margin-bottom: 18px; }
+        .logo-box { background: var(--accent-yellow); color: var(--navy); font-weight: 700; font-size: 18px; padding: 6px 10px; border-radius: 8px; margin-right: 10px; }
+        .logo-text { color: var(--primary-blue); font-size: 24px; font-weight: 700; letter-spacing: -0.5px; }
+
+        h1 { text-align: center; color: var(--navy); font-size: 22px; font-weight: 600; margin-bottom: 26px; letter-spacing: 0.5px; }
+
+        label { display: block; margin-top: 16px; margin-bottom: 7px; font-size: 14px; font-weight: 500; color: var(--text-dark); }
+
+        input[type="text"], input[type="date"], input[type="tel"], input[type="email"],
+        input[type="password"], input[type="number"] {
+            width: 100%; padding: 12px 15px; border: 1px solid var(--border-color); border-radius: 8px;
+            font-size: 15px; color: var(--text-dark); background: #fafafa; transition: all 0.3s ease;
+        }
+        input:focus { outline: none; border-color: var(--primary-blue); background: #fff; box-shadow: 0 0 0 3px rgba(26, 92, 158, 0.15); }
+
+        .gender { display: flex; gap: 12px; }
+        .gender label {
+            flex: 1; display: flex; align-items: center; gap: 8px; margin: 0;
+            padding: 12px 15px; border: 1px solid var(--border-color); border-radius: 8px;
+            background: #fafafa; cursor: pointer; font-weight: 400;
+        }
+        .gender label:hover { border-color: var(--primary-blue); }
+        .gender input[type="radio"] { width: auto; accent-color: var(--primary-blue); }
+
+        button {
+            width: 100%; padding: 14px; margin-top: 28px; background: var(--primary-blue); color: #fff;
+            font-size: 16px; font-weight: 600; border: none; border-radius: 8px; cursor: pointer; transition: all 0.3s ease;
+        }
+        button:hover { background: var(--hover-blue); transform: translateY(-1px); box-shadow: 0 6px 14px rgba(19, 69, 119, 0.35); }
+
+        @media (max-width: 600px) {
+            body { padding: 20px 12px; }
+            .container { padding: 24px 20px; }
+            .gender { flex-direction: column; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="logo-wrapper">
+            <div class="logo-box">SB</div>
+            <div class="logo-text">ScopeBank</div>
+        </div>
+
+        <h1>REGISTER TO SCOPEBANK</h1>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <label for="fname">Full Name</label>
+            <input type="text" id="fname" name="fullname" placeholder="Enter your full name" required>
+
+            <label for="dob">Date of Birth</label>
+            <input type="date" id="dob" name="date_of_birth" required>
+
+            <label for="pno">Phone Number</label>
+            <input type="tel" id="pno" name="phone_number" placeholder="Enter phone number" required>
+
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+            <label for="pass">Password</label>
+            <input type="password" id="pass" name="password" placeholder="Create password" required>
+
+            <label for="cpass">Confirm Password</label>
+            <input type="password" id="cpass" name="confirm_password" placeholder="Confirm password" required>
+
+            <label for="idp">Initial Deposit (₹)</label>
+            <input type="number" id="idp" name="initial_deposit" placeholder="Enter initial deposit" min="0" required>
+
+            <label>Gender</label>
+            <div class="gender">
+                <label><input type="radio" name="gender" value="Male"> Male</label>
+                <label><input type="radio" name="gender" value="Female"> Female</label>
+            </div>
+
+            <label for="income">Monthly Income (₹)</label>
+            <input type="number" id="income" name="monthly_income" placeholder="Enter monthly income" min="0">
+
+            <label for="address">Address</label>
+            <input type="text" id="address" name="address" placeholder="Enter your address">
+
+            <button type="submit">REGISTER</button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

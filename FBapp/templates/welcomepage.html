@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ScopeBank — Welcome</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+  body { color: #1a2b42; }
+  a { text-decoration: none; color: inherit; }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, #0a3d62 0%, #1e6091 100%);
+    color: white; padding: 16px 24px;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 10px;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 800; }
+  .logo-icon {
+    width: 38px; height: 38px; background: #f6b93b; border-radius: 8px;
+    display: grid; place-items: center; color: #0a3d62; font-size: 20px; font-weight: 900;
+  }
+  nav { display: flex; gap: 24px; font-size: 14px; }
+  nav a { color: rgba(255,255,255,0.85); }
+  nav a:hover { color: #f6b93b; }
+  .btn-apply {
+    background: #f6b93b; color: #0a3d62; padding: 9px 18px;
+    border-radius: 8px; font-weight: 600; font-size: 14px;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #0a3d62 0%, #1e6091 50%, #2980b9 100%);
+    color: white; text-align: center; padding: 70px 24px;
+  }
+  .hero h1 { font-size: 40px; margin-bottom: 14px; }
+  .hero p { font-size: 17px; opacity: 0.9; max-width: 600px; margin: 0 auto 25px; }
+  .hero .btn-cta {
+    background: #f6b93b; color: #0a3d62; padding: 13px 30px;
+    border-radius: 8px; font-weight: 700; display: inline-block; font-size: 15px;
+  }
+  .hero .btn-cta:hover { background: #e58e26; color: white; }
+
+  /* ABOUT */
+  .section { max-width: 1000px; margin: 0 auto; padding: 60px 24px; }
+  .section h2 { font-size: 28px; color: #0a3d62; text-align: center; margin-bottom: 12px; }
+  .section .sub { text-align: center; color: #666; margin-bottom: 35px; font-size: 15px; }
+  .about-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  }
+  .card {
+    background: white; padding: 24px; border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(10,61,98,0.08); text-align: center;
+  }
+  .card .icon { font-size: 36px; margin-bottom: 12px; }
+  .card h3 { color: #0a3d62; margin-bottom: 8px; font-size: 18px; }
+  .card p { color: #666; font-size: 14px; line-height: 1.6; }
+  .stats { display: flex; justify-content: center; gap: 50px; margin-top: 40px; flex-wrap: wrap; }
+  .stat { text-align: center; }
+  .stat .num { font-size: 32px; font-weight: 800; color: #0a3d62; }
+  .stat .lbl { font-size: 13px; color: #666; }
+
+  /* CONTACT */
+  .contact { background: #f4f7fa; }
+  .contact-info { display: flex; flex-direction: column; gap: 18px; }
+  .contact-item {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: white; padding: 16px; border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .contact-item .icon {
+    width: 42px; height: 42px; background: #0a3d62; color: white;
+    border-radius: 8px; display: grid; place-items: center; font-size: 18px; flex-shrink: 0;
+  }
+  .contact-item .label { font-size: 12px; color: #888; }
+  .contact-item .val { font-size: 14px; font-weight: 600; color: #1a2b42; margin-top: 2px; }
+
+  /* FOOTER */
+  footer {
+    background: #0a3d62; color: rgba(255,255,255,0.7);
+    text-align: center; padding: 25px; font-size: 13px;
+  }
+  footer .links { margin-bottom: 10px; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+  footer .links a { color: rgba(255,255,255,0.85); }
+  footer .links a:hover { color: #f6b93b; }
+
+  @media (max-width: 768px) {
+    .about-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 28px; }
+    nav { display: none; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">
+      <div class="logo-icon">SB</div>
+      <span>ScopeBank</span>
+    </div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="signin">Dashboard</a>
+      <a href="Loans">Loans</a>
+      <!-- <a href="dashboard">Dashboard</a> -->
+      <a href="register">Register</a>
+      <a href="registerform">Quick Register</a>
+      <a href="login">Login</a>
+      <!-- <a href="dashboardform">QR List</a> -->
+      <a href="employeeregister">Employee</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>Welcome to ScopeBank</h1>
+    <p>Your trusted partner for smarter banking. Personal, home, auto, and business loans with competitive rates and 24-hour approvals.</p>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <h2>About Us</h2>
+    <p class="sub">Serving customers with trust and innovation since 1985.</p>
+
+    <div class="about-grid">
+      <div class="card">
+        <div class="icon">🏛️</div>
+        <h3>Our Heritage</h3>
+        <p>For over 40 years, ScopeBank has helped millions of customers achieve their financial goals with personalized service and reliable products.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🤝</div>
+        <h3>Our Mission</h3>
+        <p>To make banking simple, transparent, and accessible for everyone — empowering individuals and businesses to grow with confidence.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🔒</div>
+        <h3>Why Trust Us</h3>
+        <p>FDIC-insured and protected with bank-grade 256-bit encryption. Your money and data are always safe with us.</p>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="num">5M+</div><div class="lbl">Happy Customers</div></div>
+      <div class="stat"><div class="num">40+</div><div class="lbl">Years of Service</div></div>
+      <div class="stat"><div class="num">1200+</div><div class="lbl">Branches</div></div>
+      <div class="stat"><div class="num">4.9/5</div><div class="lbl">Customer Rating</div></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section contact" id="contact">
+    <h2>Contact Us</h2>
+    <p class="sub">We're here to help. Reach out anytime.</p>
+
+    <div class="contact-info">
+        <div class="contact-item">
+          <div class="icon">📍</div>
+          <div><div class="label">Head Office</div><div class="val">123 Finance Street, New York, NY 10001</div></div>
+        </div>
+        <div class="contact-item">
+          <div class="icon">📞</div>
+          <div><div class="label">Phone</div><div class="val">+1 (800) 555-0199</div></div>
+        </div>
+        <div class="contact-item">
+          <div class="icon">✉️</div>
+          <div><div class="label">Email</div><div class="val">support@scopebank.com</div></div>
+        </div>
+        <div class="contact-item">
+          <div class="icon">🕐</div>
+          <div><div class="label">Working Hours</div><div class="val">Mon – Sat: 9:00 AM – 6:00 PM</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="links">
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="loan-application.html">Loans</a>
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+    </div>
+    <div>© 2026 PrimeBank. All rights reserved. Equal Housing Lender.</div>
+  </footer>
+
+</body>
+</html>

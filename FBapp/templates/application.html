@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loan Application - ScopeBank</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a3d62;
+    --primary-blue: #1A5C9E;
+    --hover-blue: #134577;
+    --accent-yellow: #F4C430;
+    --text-dark: #333333;
+    --border-color: #d1d5db;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+  body {
+    min-height: 100vh;
+    padding: 40px 20px;
+    color: var(--text-dark);
+    background: linear-gradient(135deg, #0a3d62 0%, #134f8a 45%, #1a73c1 100%) fixed;
+    position: relative;
+    overflow-x: hidden;
+  }
+  body::before, body::after {
+    content: ""; position: fixed; border-radius: 50%;
+    background: rgba(255, 255, 255, 0.06); z-index: 0;
+  }
+  body::before { width: 420px; height: 420px; top: -140px; right: -100px; }
+  body::after  { width: 320px; height: 320px; bottom: -120px; left: -80px; background: rgba(244, 196, 48, 0.10); }
+
+  .container {
+    position: relative; z-index: 1;
+    max-width: 640px; margin: 0 auto; background: #fff;
+    border-radius: 16px; padding: 38px;
+    border-top: 5px solid var(--accent-yellow);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.30);
+  }
+
+  .logo-wrapper { display: flex; align-items: center; justify-content: center; margin-bottom: 18px; }
+  .logo-box { background: var(--accent-yellow); color: var(--navy); font-weight: 700; font-size: 18px; padding: 6px 10px; border-radius: 8px; margin-right: 10px; }
+  .logo-text { color: var(--primary-blue); font-size: 24px; font-weight: 700; letter-spacing: -0.5px; }
+
+  h1 { color: var(--navy); text-align: center; font-size: 22px; font-weight: 600; margin-bottom: 6px; }
+  .subtitle { text-align: center; color: #666; margin-bottom: 26px; font-size: 14px; }
+
+  .field { margin-bottom: 16px; }
+  label { display: block; margin-bottom: 7px; font-weight: 500; font-size: 14px; }
+  .req { color: #e74c3c; }
+
+  input, select {
+    width: 100%; padding: 12px 15px; border: 1px solid var(--border-color); border-radius: 8px;
+    font-size: 15px; color: var(--text-dark); background: #fafafa; transition: all 0.3s ease;
+  }
+  input:focus, select:focus { outline: none; border-color: var(--primary-blue); background: #fff; box-shadow: 0 0 0 3px rgba(26, 92, 158, 0.15); }
+
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+  .btn {
+    width: 100%; padding: 14px; background: var(--primary-blue); color: #fff; border: none;
+    border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; margin-top: 10px; transition: all 0.3s ease;
+  }
+  .btn:hover { background: var(--hover-blue); transform: translateY(-1px); box-shadow: 0 6px 14px rgba(19, 69, 119, 0.35); }
+
+  .calc { background: #eef4fb; border: 1px solid #d6e4f5; padding: 18px; border-radius: 10px; margin-top: 22px; }
+  .calc h3 { color: var(--navy); font-size: 15px; margin-bottom: 12px; }
+  .calc input { background: #fff; }
+  .calc-result { font-size: 22px; font-weight: 700; color: #27ae60; padding-top: 6px; }
+
+  .success { display: none; text-align: center; padding: 20px 0; }
+  .success .check {
+    width: 70px; height: 70px; margin: 0 auto; border-radius: 50%;
+    background: #e7f7ee; color: #27ae60; font-size: 38px; line-height: 70px;
+  }
+
+  @media (max-width: 500px) {
+    .row { grid-template-columns: 1fr; }
+    .container { padding: 24px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="logo-wrapper">
+    <div class="logo-box">SB</div>
+    <div class="logo-text">ScopeBank</div>
+  </div>
+
+  <h1>Loan Application</h1>
+  <p class="subtitle">Fill in your details below. Fields marked <span class="req">*</span> are required.</p>
+
+  <!-- APPLICATION FORM -->
+  <form id="loanForm">
+    <div class="row">
+      <div class="field">
+        <label>First Name <span class="req">*</span></label>
+        <input type="text" name="firstName" required>
+      </div>
+      <div class="field">
+        <label>Last Name <span class="req">*</span></label>
+        <input type="text" name="lastName" required>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label>Email <span class="req">*</span></label>
+        <input type="email" name="email" required>
+      </div>
+      <div class="field">
+        <label>Phone <span class="req">*</span></label>
+        <input type="tel" name="phone" required>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label>Loan Type <span class="req">*</span></label>
+        <select name="loanType" required>
+          <option value="">Select</option>
+          <option>Personal Loan</option>
+          <option>Home Loan</option>
+          <option>Auto Loan</option>
+          <option>Business Loan</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Loan Amount (₹) <span class="req">*</span></label>
+        <input type="number" name="amount" id="amount" min="1000" required>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label>Term (months) <span class="req">*</span></label>
+        <select name="term" id="term" required>
+          <option value="">Select</option>
+          <option value="12">12</option>
+          <option value="24">24</option>
+          <option value="36">36</option>
+          <option value="60">60</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Annual Income (₹) <span class="req">*</span></label>
+        <input type="number" name="income" required>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Employment Status <span class="req">*</span></label>
+      <select name="employment" required>
+        <option value="">Select</option>
+        <option>Employed</option>
+        <option>Self-employed</option>
+        <option>Business Owner</option>
+        <option>Unemployed</option>
+      </select>
+    </div>
+
+    <!-- EMI CALCULATOR -->
+    <div class="calc">
+      <h3>Loan Calculator</h3>
+      <div class="row">
+        <div class="field" style="margin:0;">
+          <label>Interest Rate (%)</label>
+          <input type="number" id="rate" value="10.5" step="0.1">
+        </div>
+        <div class="field" style="margin:0;">
+          <label>Estimated Monthly Payment</label>
+          <div class="calc-result" id="emi">₹0.00</div>
+        </div>
+      </div>
+    </div>
+
+    <button type="submit" class="btn">Submit Application</button>
+  </form>
+
+  <!-- SUCCESS MESSAGE -->
+  <div class="success" id="success">
+    <div class="check">✓</div>
+    <h2 style="color:#0a3d62; margin:16px 0 8px;">Application Submitted!</h2>
+    <p style="color:#666;">Reference: <strong id="ref" style="color:#0a3d62;"></strong></p>
+    <button class="btn" onclick="location.reload()">Apply Again</button>
+  </div>
+</div>
+
+<script>
+  // Live EMI calculation
+  function calcEMI() {
+    const P = +document.getElementById('amount').value || 0;
+    const r = (+document.getElementById('rate').value || 0) / 100 / 12;
+    const n = +document.getElementById('term').value || 0;
+    let emi = 0;
+    if (n > 0) {
+      emi = r > 0 ? (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1) : P / n;
+    }
+    document.getElementById('emi').textContent = '₹' + emi.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  ['amount', 'rate', 'term'].forEach(id => document.getElementById(id).addEventListener('input', calcEMI));
+
+  // Submit handler
+  document.getElementById('loanForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    document.getElementById('loanForm').style.display = 'none';
+    document.getElementById('success').style.display = 'block';
+    document.getElementById('ref').textContent = 'BL-' + Math.random().toString(36).substring(2,8).toUpperCase();
+  });
+</script>
+
+</body>
+</html>

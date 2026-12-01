@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Form</title>
+</head>
+<body>
+    <div> 
+        <!-- Removed enctype="multipart/form-data" as you don't have file uploads here -->
+        <form method="POST">
+            {% csrf_token %}
+            <h1>Update Form</h1>
+            
+            <!-- Shows any general form errors -->
+            <p>{{ data.errors }}</p> 
+            
+            <label for="fname">Full Name</label>
+            <input type="text" id="fname" placeholder="Enter your full name" name="fullname" value="{{ data.fullname.value|default:'' }}"> <br>
+
+            <label for="usercode">User code</label>
+            <input type="number" id="usercode" name="usercode" value="{{ data.usercode.value|default:'' }}"> <br>
+
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" value="{{ data.email.value|default:'' }}"> <br>
+            
+            <label for="idp">Initial Deposit (₹)</label>
+            <input type="number" id="idp" name="initial_deposit"
+                   placeholder="Enter initial deposit" min="0" required value="{{ data.initial_deposit.value|default:'' }}"> <br>
+
+            <label for="pass">Password</label>
+            <!-- Note: Usually, you don't show passwords in plain text, but I kept your setup -->
+            <input type="text" id="pass" name="password" value="{{ data.password.value|default:'' }}"> <br>
+
+            <label for="cpass">Confirm password</label>
+            <!-- Left this blank as you did, but note that your UpdateForm doesn't have a confirm_password field -->
+            <input type="text" id="cpass" name="confirm_password"> <br>
+
+            <button type="submit"> UPDATE </button>  
+        </form>
+     </div>  
+</body>
+</html>

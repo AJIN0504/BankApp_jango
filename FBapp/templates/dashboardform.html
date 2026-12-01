@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScopeBank Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #eef2f7;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0f2c59, #2563eb);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(15, 44, 89, 0.2);
+        }
+
+        .header h2 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #dbeafe;
+            font-size: 15px;
+        }
+
+        .table-container {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            overflow-x: auto;
+        }
+
+        .table-container h3 {
+            color: #0f2c59;
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 900px;
+        }
+
+        th {
+            background: #0f2c59;
+            color: white;
+            padding: 16px;
+            text-align: left;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 15px 16px;
+            border-bottom: 1px solid #e2e8f0;
+            color: #334155;
+            font-size: 14px;
+        }
+
+        tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        tbody tr:hover {
+            background: #dbeafe;
+            transition: 0.3s;
+        }
+
+        .amount {
+            color: #15803d;
+            font-weight: bold;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+            font-style: italic;
+        }
+
+        .update-btn {
+            background: #2563eb;
+            color: white;
+            padding: 8px 12px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 13px;
+        }
+        
+        .update-btn:hover {
+            background: #1e40af;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="header">
+            <h2>WELCOME TO SCOPEBANK DASHBOARD</h2>
+            <p>Customer Account Management System</p>
+        </div>
+
+        <div class="table-container">
+
+            <h3>Registered Customer Details</h3>
+    
+            <table>
+                <thead>
+                    <tr>
+                        <th>Full Name</th>
+                        <th>User Code</th>
+                        <th>Email</th>
+                        <th>Initial Deposit</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for i in mydata %}
+                    <tr>
+                        <td>{{ i.fullname }}</td>
+                        <td>{{ i.usercode }}</td>
+                        <td>{{ i.email }}</td>
+                        <td class="amount">₹ {{ i.initial_deposit }}</td>
+                        <td><a href="{% url 'updateform' i.id %}" class="update-btn">Update</a></td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="empty-message">No customer records found. Please register a user first.</td>
+                    </tr>
+                    {% endfor %}    
+                </tbody>
+            </table>
+            
+        </div>
+
+    </div>
+
+</body>
+</html>

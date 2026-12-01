@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Sign In - ScopeBank</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0a3d62;
+            --primary-blue: #1A5C9E;
+            --hover-blue: #134577;
+            --accent-yellow: #F4C430;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --border-color: #d1d5db;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            background: linear-gradient(135deg, #0a3d62 0%, #134f8a 45%, #1a73c1 100%) fixed;
+            position: relative;
+            overflow-x: hidden;
+        }
+        body::before, body::after {
+            content: "";
+            position: fixed;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            z-index: 0;
+        }
+        body::before { width: 420px; height: 420px; top: -140px; right: -100px; }
+        body::after  { width: 320px; height: 320px; bottom: -120px; left: -80px; background: rgba(244, 196, 48, 0.10); }
+
+        .login-container {
+            position: relative;
+            z-index: 1;
+            background: #fff;
+            padding: 40px;
+            border-radius: 16px;
+            border-top: 5px solid var(--accent-yellow);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.30);
+            width: 100%;
+            max-width: 420px;
+        }
+
+        .logo-wrapper { display: flex; align-items: center; justify-content: center; margin-bottom: 26px; text-decoration: none; }
+        .logo-box { background: var(--accent-yellow); color: var(--navy); font-weight: 700; font-size: 18px; padding: 6px 10px; border-radius: 8px; margin-right: 10px; }
+        .logo-text { color: var(--primary-blue); font-size: 24px; font-weight: 700; letter-spacing: -0.5px; }
+
+        .badge {
+            display: block; width: fit-content; margin: 0 auto 14px;
+            background: #e8f1fb; color: var(--primary-blue);
+            font-size: 12px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase;
+            padding: 4px 12px; border-radius: 20px;
+        }
+
+        h1 { font-size: 22px; color: var(--navy); text-align: center; margin-bottom: 28px; font-weight: 600; }
+
+        .form-group { margin-bottom: 20px; }
+        label { display: block; font-size: 14px; font-weight: 500; color: var(--text-dark); margin-bottom: 8px; }
+        input {
+            width: 100%; padding: 12px 15px; border: 1px solid var(--border-color); border-radius: 8px;
+            font-size: 15px; color: var(--text-dark); transition: all 0.3s ease; background: #fafafa;
+        }
+        input:focus { outline: none; border-color: var(--primary-blue); background: #fff; box-shadow: 0 0 0 3px rgba(26, 92, 158, 0.15); }
+
+        button {
+            width: 100%; padding: 14px; background: var(--primary-blue); color: #fff; border: none; border-radius: 8px;
+            font-size: 16px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; margin-top: 10px;
+        }
+        button:hover { background: var(--hover-blue); transform: translateY(-1px); box-shadow: 0 6px 14px rgba(19, 69, 119, 0.35); }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <a href="#" class="logo-wrapper">
+            <div class="logo-box">SB</div>
+            <div class="logo-text">ScopeBank</div>
+        </a>
+
+        <span class="badge">Employee Portal</span>
+        <h1>Welcome Back</h1>
+
+        <form method="POST" autocomplete="off">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="email">Employee Email</label>
+                <input type="email" id="email" name="email" placeholder="Enter your employee email" autocomplete="off" required>
+            </div>
+
+            <div class="form-group">
+                <label for="pass">Password</label>
+                <input type="password" id="pass" name="password" placeholder="Enter your password" autocomplete="new-password" required>
+            </div>
+
+            <button type="submit">Sign In</button>
+        </form>
+
+        <!-- <div class="register-link">
+            Don't have an account? <a href="{% url 'register' %}">Register here</a>
+        </div> -->
+    </div>
+
+</body>
+</html>
